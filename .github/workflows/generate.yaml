@@ -35,18 +35,18 @@ jobs:
 
     steps:
       - name: Python Library > Checkout Repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ${{ env.LIBRARY_CHECKOUT_PATH }}
 
       - name: Test Data > Checkout Repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: googleapis/google-cloudevents
           path: ${{ env.DATA_SOURCE_CHECKOUT_PATH }}
 
       - name: Setup Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
           cache: 'pip'
@@ -85,7 +85,7 @@ jobs:
 
       - name: Create a pull request with updates
         # https://github.com/googleapis/code-suggester#Action
-        uses: googleapis/code-suggester@f9fef85aa02459e30e62526abe950341cbbd768b # v5
+        uses: googleapis/code-suggester@c8a43cd63f56d475a4be2d9bc573bebd8fc0079d # v5.0.1
         env:
           # Provided by the GitHub Automation team
           ACCESS_TOKEN: ${{ secrets.YOSHI_CODE_BOT_TOKEN }}
@@ -114,7 +114,7 @@ jobs:
 
       - name: Notify for failure
         if: ${{ failure() && github.event_name == 'schedule' }}
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           SOURCE_REVISION: ${{ steps.source-version.outputs.revision }}
         with:
