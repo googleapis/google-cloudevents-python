@@ -18,6 +18,8 @@ on:
     paths-ignore:
       - "scripts/**"
       - "tests/**"
+      - "setup.cfg"
+      - "pyproject.toml"
       - ".github/workflows/test_generation.yaml"
 
 jobs:

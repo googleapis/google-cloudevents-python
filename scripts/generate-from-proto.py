@@ -112,6 +112,30 @@ def generate_code_for_dependencies(proto_path, std_proto_path, module_path):
         )
 
 
+def strip_gapic_runtime_hooks(events_root):
+    """Remove unused google.api_core hooks and _compat.py emitted by gapic-generator.
+
+    google-events ships data-only proto-plus types without RPC clients and does
+    not declare google-api-core or google-auth as runtime dependencies.
+    """
+    for dirpath, _, filenames in os.walk(events_root):
+        if "_compat.py" in filenames:
+            os.remove(os.path.join(dirpath, "_compat.py"))
+        if "__init__.py" in filenames:
+            init_path = os.path.join(dirpath, "__init__.py")
+            with open(init_path, "r", encoding="utf-8") as f:
+                lines = f.readlines()
+            filtered = [
+                line
+                for line in lines
+                if line.strip() != "import google.api_core as api_core"
+                and not line.strip().startswith("api_core.check_")
+            ]
+            if filtered != lines:
+                with open(init_path, "w", encoding="utf-8") as f:
+                    f.writelines(filtered)
+
+
 def generate_module(module_dir, proto_repo, branch, do_not_confirm_actions):
     module_path = create_module_directory(module_dir, not do_not_confirm_actions)
 
@@ -135,6 +159,7 @@ def generate_module(module_dir, proto_repo, branch, do_not_confirm_actions):
 
         generate_code_for_protos(proto_path, std_proto_path, output_path)
         generate_code_for_dependencies(proto_path, std_proto_path, output_path)
+        strip_gapic_runtime_hooks(os.path.join(output_path, "google", "events"))
 
         os.mkdir(os.path.join(module_path, "google"))
 
