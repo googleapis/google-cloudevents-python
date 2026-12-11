@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright 2025 Google LLC
+# Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ from typing import MutableMapping, MutableSequence
 
 import proto  # type: ignore
 
-from google.protobuf import timestamp_pb2  # type: ignore
+import google.protobuf.timestamp_pb2 as timestamp_pb2  # type: ignore
 
 
 __protobuf__ = proto.module(
@@ -427,8 +427,8 @@ class BuildConfig(proto.Message):
             Output only. A permanent fixed identifier for
             source.
         worker_pool (str):
-            Name of the Cloud Build Custom Worker Pool that should be
-            used to build the function. The format of this field is
+            Name of the Cloud Build private pool that should be used to
+            build the function. The format of this field is
             ``projects/{project}/locations/{region}/workerPools/{workerPool}``
             where {project} and {region} are the project id and region
             respectively where the worker pool is defined and
@@ -437,8 +437,8 @@ class BuildConfig(proto.Message):
             If the project id is not the same as the function, then the
             Cloud Functions Service Agent
             (service-<project_number>@gcf-admin-robot.iam.gserviceaccount.com)
-            must be granted the role Cloud Build Custom Workers Builder
-            (roles/cloudbuild.customworkers.builder) in the project.
+            must be granted the role Cloud Build WorkerPool User
+            (roles/cloudbuild.workerPoolUser) in the project.
         environment_variables (MutableMapping[str, str]):
             User-provided build-time environment
             variables for the function
