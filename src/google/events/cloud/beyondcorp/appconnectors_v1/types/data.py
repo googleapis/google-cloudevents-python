@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright 2025 Google LLC
+# Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ from typing import MutableMapping, MutableSequence
 
 import proto  # type: ignore
 
-from google.protobuf import timestamp_pb2  # type: ignore
+import google.protobuf.timestamp_pb2 as timestamp_pb2  # type: ignore
 
 
 __protobuf__ = proto.module(
@@ -57,23 +57,11 @@ class HealthStatus(proto.Enum):
 
 
 class ResourceInfo(proto.Message):
-    r"""ResourceInfo represents the information/status of an app connector
-    resource. Such as:
-
-    - remote_agent
-
-      - container
-
-        - runtime
-        - appgateway
-
-          - appconnector
-
-            - appconnection
-
-              - tunnel
-
-          - logagent
+    r"""ResourceInfo represents the information or status of an app
+    connector resource component that's used to report on various parts
+    of the system. For example, ResourceInfo can be used to convey the
+    status of a remote_agent, including the status of an appgateway for
+    an runtime environment in a container instance.
 
     Attributes:
         id (str):
