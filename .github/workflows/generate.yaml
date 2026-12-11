@@ -64,9 +64,10 @@ jobs:
         env:
           GOOGLE_EVENTS_TESTDATA: ../${{env.DATA_SOURCE_CHECKOUT_PATH}}/testdata
         run: |
-          pip install .
-          pip install -r ./tests/requirements.txt
-          pytest -v .
+          python -m venv "$RUNNER_TEMP/test-venv"
+          "$RUNNER_TEMP/test-venv/bin/pip" install .
+          "$RUNNER_TEMP/test-venv/bin/pip" install -r ./tests/requirements.txt
+          "$RUNNER_TEMP/test-venv/bin/pytest" -v .
 
       - name: View generator output
         if: ${{ failure() }}
