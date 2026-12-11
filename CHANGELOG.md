@@ -31,6 +31,23 @@
 * Remove outdated files ([#145](https://github.com/googleapis/google-cloudevents-python/issues/145)) ([888ccc5](https://github.com/googleapis/google-cloudevents-python/commit/888ccc54b46225ee27c3485e09eda0922535a195))
 * **workflows:** Generator not executable, needs an interpreter. ([#150](https://github.com/googleapis/google-cloudevents-python/issues/150)) ([9c8db0e](https://github.com/googleapis/google-cloudevents-python/commit/9c8db0ea7f343e91ec51d9aaad6d90cad09cb4dd))
 
+## [0.15.0](https://github.com/googleapis/google-cloudevents-python/compare/v0.14.0...v0.15.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* Remove BeyondCorp ClientConnectorServices and ClientGateways event types ([#325](https://github.com/googleapis/google-cloudevents-python/issues/325))
+
+### Features
+
+* Add event types for API Hub, Dataproc, Gemini Cloud Assist, Firebase Auth v2, Firebase Data Connect, and updated Eventarc resources ([#325](https://github.com/googleapis/google-cloudevents-python/issues/325)) ([1190d2b](https://github.com/googleapis/google-cloudevents-python/commit/1190d2b1967a140aace10e938ebf41cdbdfee8d6))
+* Remove BeyondCorp ClientConnectorServices and ClientGateways event types ([#325](https://github.com/googleapis/google-cloudevents-python/issues/325)) ([1190d2b](https://github.com/googleapis/google-cloudevents-python/commit/1190d2b1967a140aace10e938ebf41cdbdfee8d6))
+
+
+### Bug Fixes
+
+* Keep runtime deps minimal and test in an isolated venv ([#372](https://github.com/googleapis/google-cloudevents-python/issues/372)) ([b5031b7](https://github.com/googleapis/google-cloudevents-python/commit/b5031b7dbb2774df5518ab2f50c5cdb11be50a28))
+
 ## [0.14.0](https://github.com/googleapis/google-cloudevents-python/compare/v0.13.0...v0.14.0) (2024-12-05)
 
 
