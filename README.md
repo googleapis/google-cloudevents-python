@@ -25,7 +25,11 @@ from google.events.cloud import storage
 # service with event triggers.
 
 def handle_event_trigger(json_payload):
-    event = storage.StorageObjectData.from_json(json_payload)
+    # Pass ignore_unknown_fields=True so additional wire fields (e.g. selfLink)
+    # do not raise a ParseError.
+    event = storage.StorageObjectData.from_json(
+        json_payload, ignore_unknown_fields=True
+    )
     print(f"{event.bucket}/{event.name} had event")
     return "OK"
 ```
