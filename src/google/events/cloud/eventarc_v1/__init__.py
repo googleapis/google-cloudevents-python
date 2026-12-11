@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Copyright 2025 Google LLC
+# Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -15,7 +15,18 @@
 #
 from google.events.cloud.eventarc_v1 import gapic_version as package_version
 
+
 __version__ = package_version.__version__
+
+# PEP 0810: Explicit Lazy Imports
+# Python 3.15+ natively intercepts and defers these imports.
+# Developers can disable this behavior and force eager imports.
+# For more information, see:
+# https://docs.python.org/3.15/library/sys.html#sys.set_lazy_imports_filter
+# Older Python versions safely ignore this variable.
+__lazy_modules__ = {
+"google.events.cloud.eventarc_v1.types.data",
+}
 
 
 
@@ -25,8 +36,19 @@ from .types.data import ChannelConnectionEventData
 from .types.data import ChannelEventData
 from .types.data import CloudRun
 from .types.data import Destination
+from .types.data import Enrollment
+from .types.data import EnrollmentEventData
 from .types.data import EventFilter
 from .types.data import GKE
+from .types.data import GoogleApiSource
+from .types.data import GoogleApiSourceEventData
+from .types.data import HttpEndpoint
+from .types.data import LoggingConfig
+from .types.data import MessageBus
+from .types.data import MessageBusEventData
+from .types.data import NetworkConfig
+from .types.data import Pipeline
+from .types.data import PipelineEventData
 from .types.data import Pubsub
 from .types.data import StateCondition
 from .types.data import Transport
@@ -40,11 +62,23 @@ __all__ = (
 'ChannelEventData',
 'CloudRun',
 'Destination',
+'Enrollment',
+'EnrollmentEventData',
 'EventFilter',
 'GKE',
+'GoogleApiSource',
+'GoogleApiSourceEventData',
+'HttpEndpoint',
+'LoggingConfig',
+'MessageBus',
+'MessageBusEventData',
+'NetworkConfig',
+'Pipeline',
+'PipelineEventData',
 'Pubsub',
 'StateCondition',
 'Transport',
 'Trigger',
 'TriggerEventData',
 )
+
