@@ -31,6 +31,13 @@
 * Remove outdated files ([#145](https://github.com/googleapis/google-cloudevents-python/issues/145)) ([888ccc5](https://github.com/googleapis/google-cloudevents-python/commit/888ccc54b46225ee27c3485e09eda0922535a195))
 * **workflows:** Generator not executable, needs an interpreter. ([#150](https://github.com/googleapis/google-cloudevents-python/issues/150)) ([9c8db0e](https://github.com/googleapis/google-cloudevents-python/commit/9c8db0ea7f343e91ec51d9aaad6d90cad09cb4dd))
 
+## [0.15.1](https://github.com/googleapis/google-cloudevents-python/compare/v0.15.0...v0.15.1) (2026-12-11)
+
+
+### Documentation
+
+* Pass ignore_unknown_fields=True in README usage snippet ([#374](https://github.com/googleapis/google-cloudevents-python/issues/374)) ([8dfc414](https://github.com/googleapis/google-cloudevents-python/commit/8dfc41424f69a73f8add396ea59f549c292de612))
+
 ## [0.15.0](https://github.com/googleapis/google-cloudevents-python/compare/v0.14.0...v0.15.0) (2026-12-11)
 
 
