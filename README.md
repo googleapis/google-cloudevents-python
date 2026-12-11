@@ -25,8 +25,8 @@ from google.events.cloud import storage
 # service with event triggers.
 
 def handle_event_trigger(json_payload):
-    # Pass ignore_unknown_fields=True so additional wire fields (e.g. selfLink)
-    # do not raise a ParseError.
+    # Pass ignore_unknown_fields=True so additional wire fields
+    # (e.g. timeFinalized) do not raise a ParseError.
     event = storage.StorageObjectData.from_json(
         json_payload, ignore_unknown_fields=True
     )
